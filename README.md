@@ -50,7 +50,7 @@ There is **no restart durability, request idempotency, cross-instance consistenc
 
 ## Lesson 1.1.11 — Local invariant boundaries
 
-The Java application now checks whole-basket quotation consistency before its own volatile OrderRepository.save. Its separate opt-in classroom composition checks cross-lifecycle snapshot consistency before one-JVM session state updates, without implying external merchant, kitchen or financial facts. See the [authoritative invariant engineering contract](docs/engineering/LESSON_1_1_11_INVARIANT_ENFORCEMENT_CONTRACT.md). **No database constraints**, durability, payment processing, logical customer idempotency or approved POL-01–POL-10 policies have been introduced.
+The Java application now checks whole-basket quotation consistency before its own volatile OrderRepository.save. Its separate opt-in classroom composition checks cross-lifecycle snapshot consistency before one-JVM session state updates, without implying external merchant, kitchen or financial facts. See the [authoritative invariant engineering contract](docs/engineering/LESSON_1_1_11_INVARIANT_ENFORCEMENT_CONTRACT.md) and [frozen Java checkpoint](checkpoints/LESSON_1_1_11.md). **No database constraints**, durability, payment processing, logical customer idempotency or approved POL-01–POL-10 policies have been introduced.
 
 ## Verification and lesson continuity
 

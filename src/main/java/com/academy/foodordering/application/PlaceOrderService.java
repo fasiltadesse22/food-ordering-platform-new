@@ -2,6 +2,7 @@ package com.academy.foodordering.application;
 
 import com.academy.foodordering.domain.BusinessRejection;
 import com.academy.foodordering.domain.Order;
+import com.academy.foodordering.domain.OrderIntakeInvariants;
 import com.academy.foodordering.domain.OrderRequestRecorded;
 import com.academy.foodordering.domain.OrderId;
 import com.academy.foodordering.domain.CustomerId;
@@ -115,6 +116,10 @@ public class PlaceOrderService {
         // UUID identifies intake record; repeated POSTs have NO idempotency promise.
         var order = new Order(OrderId.newId(), new CustomerId(command.customerId()),
                 new RestaurantId(menu.code()), lines, total, Instant.now(clock));
+        // The application write boundary also asserts whole-snapshot consistency.
+        // Request validation alone cannot ensure sum(lineTotal) == quotedTotal.
+        // A violation is an internal state error, not an approved commercial rejection.
+        OrderIntakeInvariants.requireRecordable(order);
         repository.save(order);
         LOG.info("event=order_intake_recorded orderId={} restaurantId={} itemCount={} quotedTotalCents={}",
                 order.id(), order.restaurantId(), order.lines().size(), order.quotedTotalCents());

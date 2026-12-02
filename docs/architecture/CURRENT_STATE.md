@@ -1,4 +1,4 @@
-# Current architecture and capabilities — through Lesson 1.1.9 runtime; Lesson 1.1.10 ADR
+# Current architecture and capabilities — through Lesson 1.1.11 local invariant evolution
 
 **Purpose:** Concise current capability index, **not** a new ADR, checkpoint or specification. Reviewed against the merged Java Type A implementation `c7d3e2d741883b1aba5fcd1e51f4275ef48344ea` (2026-11-21), [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/44915338911). Later documentation-only commits do not imply changed runtime. Revalidate against `main` at every new lesson; this line is historical evidence, not a moving SHA.
 
@@ -48,6 +48,12 @@ The Spring `LocalCompositionSimulation` application service uses actual recorded
 ## Lesson 1.1.10 architectural policy (no runtime evolution)
 
 [ADR 0002](../adr/0002-in-process-collaboration-no-premature-split.md) (Java PR #9, merged at 8ad83fca330e517563bead38e39cb59da42306da; [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/46882519321)) accepts the existing one-deployable layout while documenting explicit semantic responsibility seams and measurement/fault evidence required before a hypothetical network extraction. Current layered packages remain **not** physically autonomous owner-aligned build modules. The ADR introduced no source code changes, remote call, business policy approval, data-store or new guarantee. Source and reliability claims in the sections above remain based on the existing 1.1.9 runtime implementation.
+
+## Lesson 1.1.11 — Local invariant enforcement (Type A)
+
+The real UC-001 application now invokes pure [OrderIntakeInvariants](../engineering/LESSON_1_1_11_INVARIANT_ENFORCEMENT_CONTRACT.md) immediately before OrderRepository.save, checking whole-basket price consistency, item identity/quantity uniqueness and overflow-safe quote totals. This is a **guard at the application write path**; a direct in-memory repository save bypasses it, as the new negative test demonstrates. The immutable Order and public API remain compatible with previous fixtures, while the application refuses to record an inconsistent constructed quote.
+
+The **separate classroom-only** LocalCompositionSimulation additionally checks LocalCompositionInvariants before local session state changes: preparation after assumed acceptance, simulated completion prerequisites, refund cause and consecutive simulated observation ordinals. Existing guards still block valid-shape commands in illegal states, e.g. payment after cancellation. This is local JVM teaching behavior, not an authenticated merchant/provider/kitchen side effect or a durable transaction. The Java source was changed in this lesson; verify exact merged source SHA and CI before claiming release. No SQL database or constraint is present.
 
 ## Explicitly NOT implemented / NOT proved
 

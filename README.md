@@ -5,7 +5,7 @@ Java 21 · Spring Boot 4.1.2 · Maven · **one deployable, intentionally limited
 The platform accepts a customer-supplied basket for the synthetic restaurant fixture, verifies fixture items, calculates a demo quotation, and records an immutable order-request snapshot in **volatile, process-local memory**. A successful HTTP 201 means **request recorded**, not merchant acceptance, durable storage, authorization, payment capture, or delivery.
 
 **Current system and ownership:** [docs/architecture/CURRENT_STATE.md](docs/architecture/CURRENT_STATE.md)  
-**Architectural decision:** [ADR 0001](docs/adr/0001-single-deployable-intake.md)  
+**Architectural decisions:** [ADR 0001 — bounded intake](docs/adr/0001-single-deployable-intake.md) · [ADR 0002 — in-process collaboration / no premature service split](docs/adr/0002-in-process-collaboration-no-premature-split.md)  
 **API contract:** [UC-001](docs/usecases/UC-001-place-order.md)  
 **Future-lesson startup contract:** [docs/governance/SESSION_STARTUP.md](docs/governance/SESSION_STARTUP.md)  
 **Documentation ownership:** [docs/governance/DOCUMENT_OWNERSHIP.md](docs/governance/DOCUMENT_OWNERSHIP.md)  
@@ -43,6 +43,10 @@ A Spring `LocalCompositionSimulation` service can attach a separately identified
 Later lessons introduced typed identities, explicit Order, RestaurantDecision and PaymentAttempt lifecycle models, guarded merchant decision **candidates**, and a preparation **probe**. These classes are *pure educational models*; there is no merchant API, provider integration, kitchen execution, real refund, authenticated actor, committed merchant transition, or external business fact. See [Lesson 1.1.7 engineering contract](docs/engineering/LESSON_1_1_7_GUARDED_TRANSITION_CONTRACT.md).
 
 There is **no restart durability, request idempotency, cross-instance consistency, distributed transaction, message delivery protocol, or consensus**. Real limitations, tested negative behaviors, and missing failure experiments are tracked in [the evidence matrix](docs/verification/FAILURE_EVIDENCE_MATRIX.md). POL-01–POL-10 remain unresolved in the [academy policy backlog](https://github.com/fasiltadesse22/distributed-systems-engineering-academy/blob/main/docs/domain/CLUSTER_1_1_LESSON_1_1_5_DECISION_BACKLOG.md).
+
+## Lesson 1.1.10 architecture decision
+
+[ADR 0002](docs/adr/0002-in-process-collaboration-no-premature-split.md) records why Order, Restaurant and Payment responsibilities remain within one deployable, and the measured ownership, latency, coupling and failure triggers needed before remote extraction. It changes **no production code, API, persistence or guarantees**. The [historical Java checkpoint](checkpoints/LESSON_1_1_10.md) and [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/46882519321) document the decision and unchanged-runtime 72-test verification.
 
 ## Verification and lesson continuity
 

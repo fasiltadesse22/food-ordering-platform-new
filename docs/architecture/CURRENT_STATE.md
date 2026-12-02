@@ -1,4 +1,4 @@
-# Current architecture and capabilities — through Lesson 1.1.9
+# Current architecture and capabilities — through Lesson 1.1.9 runtime; Lesson 1.1.10 ADR
 
 **Purpose:** Concise current capability index, **not** a new ADR, checkpoint or specification. Reviewed against the merged Java Type A implementation `c7d3e2d741883b1aba5fcd1e51f4275ef48344ea` (2026-11-21), [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/44915338911). Later documentation-only commits do not imply changed runtime. Revalidate against `main` at every new lesson; this line is historical evidence, not a moving SHA.
 
@@ -45,13 +45,17 @@ The Spring `LocalCompositionSimulation` application service uses actual recorded
 
 **Evidence class:** runnable local Spring application simulation + JUnit integration tests. No authenticated merchant decision, provider debit/settlement, preparation action, refund obligation execution, persistent history, operational endpoint or versioned order update was added. See [canonical 1.1.9 mechanism contract](../engineering/LESSON_1_1_9_LOCAL_COMPOSITION_CONTRACT.md).
 
+## Lesson 1.1.10 architectural policy (no runtime evolution)
+
+[ADR 0002](../adr/0002-in-process-collaboration-no-premature-split.md) (Java PR #9, merged at 8ad83fca330e517563bead38e39cb59da42306da; [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/46882519321)) accepts the existing one-deployable layout while documenting explicit semantic responsibility seams and measurement/fault evidence required before a hypothetical network extraction. Current layered packages remain **not** physically autonomous owner-aligned build modules. The ADR introduced no source code changes, remote call, business policy approval, data-store or new guarantee. Source and reliability claims in the sections above remain based on the existing 1.1.9 runtime implementation.
+
 ## Explicitly NOT implemented / NOT proved
 
 No restart durability, durable simulated sessions, durable database, idempotency, retry-safe exactly-once customer intent, verified customer identity, merchant authentication/acceptance, provider authorization/capture/refund/settlement, kitchen work, delivery, versioned order update, transactional outbox, message delivery, concurrent merchant state commit, distributed failure isolation, cross-instance state, distributed transaction, linearizable agreement or consensus. Local tests do not change these facts.
 
 ## Verify and navigate
 
-- [API contract](../usecases/UC-001-place-order.md), [ADR 0001](../adr/0001-single-deployable-intake.md).
+- [API contract](../usecases/UC-001-place-order.md), [ADR 0001](../adr/0001-single-deployable-intake.md), [ADR 0002](../adr/0002-in-process-collaboration-no-premature-split.md).
 - [Latest implemented guard contract](../engineering/LESSON_1_1_7_GUARDED_TRANSITION_CONTRACT.md), [historical Lesson 1.1.7 checkpoint](../../checkpoints/LESSON_1_1_7.md).
 - [Failure evidence matrix](../verification/FAILURE_EVIDENCE_MATRIX.md), [session preflight](../governance/SESSION_STARTUP.md), [document ownership](../governance/DOCUMENT_OWNERSHIP.md).
 - [Java implementation verification](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/44745491071): 72/72 JUnit, Maven package, live HTTP 201/422; [Lesson 1.1.9 post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/44915338911). Always inspect latest `main` CI independently.

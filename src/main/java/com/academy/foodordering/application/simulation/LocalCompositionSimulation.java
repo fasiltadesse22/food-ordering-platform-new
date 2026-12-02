@@ -123,6 +123,7 @@ public final class LocalCompositionSimulation {
         var proposed = new Snapshot(order.orderIdentity(), order.restaurantIdentity(),PaymentAttemptId.newId(),
             RestaurantDecisionLifecycle.State.PENDING, PaymentAttemptLifecycle.State.NOT_STARTED,
             PreparationGuardProbe.Stage.NOT_STARTED, Journey.ACTIVE, policy,List.of());
+        LocalCompositionInvariants.requireConsistent(proposed);
         var existing = sessions.putIfAbsent(id,proposed);
         if (existing != null && !existing.policy().equals(policy))
             throw new IllegalStateException("Scenario policy is frozen; cannot silently change assumptions");
@@ -142,6 +143,10 @@ public final class LocalCompositionSimulation {
         sessions.compute(id,(key,before)->{
             if (before == null) throw new IllegalArgumentException("No classroom session for OrderId");
             Outcome decision = decide(before,command);
+            // This is a second, independent cross-state invariant check before
+            // one-key local commit; it does not establish any external effect.
+            if (decision instanceof Applied applied)
+                LocalCompositionInvariants.requireConsistent(applied.next());
             answer.set(decision);
             return decision instanceof Applied applied ? applied.next() : before;
         });

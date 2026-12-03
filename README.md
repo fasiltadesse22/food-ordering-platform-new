@@ -1,4 +1,4 @@
-# Food Ordering Platform — Current Java Baseline (through Lesson 1.1.9)
+# Food Ordering Platform — Local Engineering Baseline (through Lesson 1.1.12)
 
 Java 21 · Spring Boot 4.1.2 · Maven · **one deployable, intentionally limited order-request intake**. This is an evolving engineering exercise, **not** a production food-delivery system.
 
@@ -10,6 +10,10 @@ The platform accepts a customer-supplied basket for the synthetic restaurant fix
 **Future-lesson startup contract:** [docs/governance/SESSION_STARTUP.md](docs/governance/SESSION_STARTUP.md)  
 **Documentation ownership:** [docs/governance/DOCUMENT_OWNERSHIP.md](docs/governance/DOCUMENT_OWNERSHIP.md)  
 **Reliability evidence:** [docs/verification/FAILURE_EVIDENCE_MATRIX.md](docs/verification/FAILURE_EVIDENCE_MATRIX.md)
+
+## Lesson 1.1.12 — Repeated-command teaching contract
+
+The opt-in `LocalCommandReplayService` provides **one-JVM simulated command reception replay** keyed by (`OrderId`, unauthenticated classroom caller scope, command ID). Equal key and payload replays the first simulated result; unequal payload under the same key conflicts; a deliberately lost local reply can later be replayed without a second simulated fact. This is **not the HTTP POST path**, not durable, not real merchant/payment/refund authority and not distributed exactly-once. [Read the exact engineering contract](docs/engineering/LESSON_1_1_12_LOCAL_COMMAND_REPLAY_CONTRACT.md). Real repeat POST still creates distinct intake resources. POL-08 and POL-01–POL-10 remain unresolved.
 
 ## Run locally
 

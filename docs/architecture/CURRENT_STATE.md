@@ -1,4 +1,4 @@
-# Current architecture and capabilities — through Lesson 1.1.11 local invariant evolution
+# Current architecture and capabilities — through Lesson 1.1.12 local command replay evolution
 
 **Purpose:** Concise current capability index, **not** a new ADR, checkpoint or specification. Reviewed against the merged Java Type A implementation `c7d3e2d741883b1aba5fcd1e51f4275ef48344ea` (2026-11-21), [post-merge CI](https://github.com/fasiltadesse22/food-ordering-platform-new/actions/runs/44915338911). Later documentation-only commits do not imply changed runtime. Revalidate against `main` at every new lesson; this line is historical evidence, not a moving SHA.
 
@@ -13,6 +13,12 @@ Current HTTP API in `api/OrderController.java`:
 - Example error: 400 for bad request shape, 422 for item not available.
 
 On success: `REQUESTED_AWAITING_RESTAURANT`, merchant decision `PENDING`, payment `NOT_STARTED`. `X-Request-ID` is a correlation ID, **not** a deduplication key. Each repeated valid POST may allocate a new OrderId. Storage disappears on process restart.
+
+## Lesson 1.1.12 — opt-in classroom replay, not real HTTP idempotency
+
+The new [local command replay contract](../engineering/LESSON_1_1_12_LOCAL_COMMAND_REPLAY_CONTRACT.md) and `application/simulation/LocalCommandReplayService` provide a **separate opt-in one-JVM teaching wrapper** around existing local composition. An exact (`OrderId`, caller-provided scope, command ID) key with the same complete immutable teaching-command payload returns the first locally stored result without rerunning the session action. A conflicting payload using the same key is rejected with `REPLAY_KEY_PAYLOAD_CONFLICT` and no new simulated fact. A deliberate lost-reply preset hides the first result from the caller but stores it locally, allowing exact-key replay. Receipt storage and scope are volatile, unauthenticated and not globally coordinated; new wrapper instance loses receipt history.
+
+**Real UC-001 remains unchanged:** each successful HTTP POST creates a new intake identity, the request correlation header is not an idempotency token, and no public payment/cancellation/refund command exists. No commercial command-key semantics, durable receipt, provider operation dedup or exactly-once claim was added. Java tests exercise local duplicate/concurrent same-key cases, but no real bank, merchant, SQL or cross-process operation is included. This new section is feature-branch capability until merge; verify the exact main SHA and CI before declaring release.
 
 ## Ownership and current dependencies
 
